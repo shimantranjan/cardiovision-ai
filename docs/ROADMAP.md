@@ -1,67 +1,13 @@
-# CardioVision AI Roadmap
+# Research roadmap
 
-## Phase 1 — Foundation
-- GitHub repository
-- Python environment
-- PyTorch
-- M4 MPS
-- Project architecture
-- Testing
+## Reproducible local platform
 
-## Phase 2 — Dataset
-- Dataset research
-- Dataset access
-- Dataset audit
-- Patient-level splitting
-- Data preprocessing
+The audited China-Fundus-CIMT cohort, deterministic patient manifest, streamed loaders, and checkpoint-backed analysis run locally. The experiment registry records validation results and one frozen held-out evaluation. The dashboard exposes data integrity, training progress, experimental vessel statistics, and prediction reports.
 
-## Phase 3 — Baseline
-- Fundus preprocessing
-- EfficientNet baseline
-- Training
-- Validation
-- AUROC
-- AUPRC
-- Sensitivity
-- Specificity
-- Calibration
+## Research extensions
 
-## Phase 4 — Advanced Vision
-- Vessel segmentation
-- Vessel feature extraction
-- Multi-scale retinal features
-- Attention mechanisms
-
-## Phase 5 — Multimodal AI
-- Retinal features
-- Age
-- Sex
-- Clinical variables
-- Multimodal fusion
-
-## Phase 6 — Explainability
-- Grad-CAM
-- SHAP
-- Vessel-level explanations
-
-## Phase 7 — Reliability
-- Uncertainty estimation
-- Calibration
-- Out-of-distribution detection
-
-## Phase 8 — Validation
-- External dataset
-- Subgroup analysis
-- Ablation studies
-
-## Phase 9 — Application
-- FastAPI backend
-- Web interface
-- Risk visualization
-- Explanation dashboard
-
-## Phase 10 — Research Output
-- Final evaluation
-- Documentation
-- Technical report
-- Project presentation
+- Compare full EfficientNet fine-tuning, threshold objectives, bilateral aggregation, and feature fusion on validation patients.
+- Study class imbalance, near-duplicate similarity, acquisition artifacts, and operating point stability.
+- Test calibration and subgroup consistency across acquisition conditions and independent populations.
+- Confirm external cohort access, label compatibility, and an independent held-out analysis plan before evaluating model variants.
+- Investigate outcome-linked work as a separate study with the appropriate clinical labels and design.

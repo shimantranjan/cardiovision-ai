@@ -1,0 +1,16 @@
+services:
+  api:
+    build:
+      target: research
+    volumes:
+      - type: bind
+        source: "${CARDIOVISION_DATASET_HOST:-./data/raw/china_fundus_cimt/Fundus_CIMT_2903 Dataset}"
+        target: "/workspace/data/raw/china_fundus_cimt/Fundus_CIMT_2903 Dataset"
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CARDIOVISION_PROCESSED_HOST:-./data/processed}"
+        target: /workspace/data/processed
+        bind:
+          create_host_path: false

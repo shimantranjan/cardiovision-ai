@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "name": "Audited frozen EfficientNet-B0",
+  "version": "audited-frozen-b0",
+  "architecture": "efficientnet_b0",
+  "eye_mode": "right",
+  "input_size": [224, 224],
+  "preprocessing": {
+    "color_mode": "RGB",
+    "normalization_mean": [0.485, 0.456, 0.406],
+    "normalization_std": [0.229, 0.224, 0.225]
+  },
+  "classes": {"0": "Normal", "1": "Abnormal"},
+  "threshold": 0.345163691864999,
+  "selection": "models/current.json",
+  "metadata": "experiments/audited-frozen-b0/experiment.json",
+  "checkpoint": "experiments/audited-frozen-b0/checkpoint.pt",
+  "files": {
+    "experiments/audited-frozen-b0/checkpoint.pt": {
+      "bytes": 16320377,
+      "sha256": "ed98fbf7770f72683b06eb5b2cef700e708c3cc56f1149bb54b8b3c6a38b5544"
+    },
+    "experiments/audited-frozen-b0/experiment.json": {
+      "bytes": 140677,
+      "sha256": "297830aaff3e5eaf66e2aad26103c42c4362002133aff2d9f1d46cc9662867c7"
+    },
+    "models/current.json": {
+      "bytes": 43,
+      "sha256": "b343cc87b06dce87b4757f5970c8b1a27bec15b63af101fa2c53c068372c89dd"
+    }
+  }
+}

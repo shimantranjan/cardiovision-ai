@@ -1,0 +1,50 @@
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+      args:
+        APP_UID: "${CARDIOVISION_UID:-1000}"
+        APP_GID: "${CARDIOVISION_GID:-1000}"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    environment:
+      CARDIOVISION_RUNTIME_DIR: /var/lib/cardiovision
+      CARDIOVISION_MEDIA_RETENTION_HOURS: "${CARDIOVISION_MEDIA_RETENTION_HOURS:-0}"
+      CARDIOVISION_MAX_UPLOAD_BYTES: "${CARDIOVISION_MAX_UPLOAD_BYTES:-10485760}"
+      CARDIOVISION_MAX_BATCH: "${CARDIOVISION_MAX_BATCH:-8}"
+      CARDIOVISION_TRUSTED_HOSTS: "${CARDIOVISION_TRUSTED_HOSTS:-localhost,127.0.0.1,[::1]}"
+      CARDIOVISION_ORIGINS: "${CARDIOVISION_ORIGINS:-}"
+      CARDIOVISION_MODEL_BUNDLE_URL: "${CARDIOVISION_MODEL_BUNDLE_URL:-}"
+      CARDIOVISION_MODEL_BUNDLE_SHA256: "${CARDIOVISION_MODEL_BUNDLE_SHA256:-}"
+    volumes:
+      - runtime:/var/lib/cardiovision
+      - type: bind
+        source: "${CARDIOVISION_MODELS_HOST:-./models}"
+        target: /workspace/models
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${CARDIOVISION_EXPERIMENTS_HOST:-./experiments}"
+        target: /workspace/experiments
+        bind:
+          create_host_path: false
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    ports:
+      - "127.0.0.1:${CARDIOVISION_PORT:-8080}:8080"
+
+volumes:
+  runtime:

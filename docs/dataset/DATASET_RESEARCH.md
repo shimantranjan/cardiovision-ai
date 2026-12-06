@@ -1,48 +1,7 @@
-# CardioVision AI — Dataset Research
+# Dataset research
 
-## Research Objective
+The implemented research target is the binary CIMT-derived label in the local China-Fundus-CIMT cohort. The metadata contains label, patient identifier, demographics, eye filenames, and exploratory clinical fields. See the [audit and data setup](../../README.md#dataset-and-reproducibility) for current verified counts, duplicate disposition, and split eligibility.
 
-Identify retinal fundus image datasets that contain sufficient cardiovascular information to support scientifically valid cardiovascular risk prediction.
+Keep patient eyes in the same partition. Separate train-only fitting, validation calibration and threshold selection, and frozen final testing. The metadata's thickness and group fields are excluded from model predictors. Age and gender are permitted only for the separately configured structured-feature controls and analyses where these inputs are available.
 
-## Primary Prediction Target
-
-10-year cardiovascular / ASCVD risk.
-
-## Secondary Targets
-
-- Systolic blood pressure
-- Age
-- Smoking status
-- Cardiovascular risk factors
-- Major adverse cardiovascular events (if appropriate labels are available)
-
-## Candidate Dataset
-
-UK Biobank retinal fundus imaging.
-
-## External Validation Candidate
-
-EyePACS 10K.
-
-## Key Requirements
-
-A usable dataset should provide:
-
-1. Retinal fundus images
-2. Patient-level identifiers
-3. Cardiovascular or risk-related labels
-4. Relevant demographic/clinical variables
-5. Sufficient sample size
-6. Appropriate data access rights
-
-## Important Research Constraint
-
-We must split data at the patient level rather than the image level to prevent data leakage when multiple retinal images belong to the same participant.
-
-## Project Principle
-
-We will not relabel an ophthalmic disease dataset as cardiovascular data.
-
-## Status
-
-Dataset research — in progress.
+Future studies with longitudinal outcomes or ASCVD labels require independently identified datasets, permissions, verified labels, independent partitions, and a new scientific protocol.

@@ -1,0 +1,225 @@
+:root {
+  --retinal-dark: #111a25;
+  --retinal-overlay: #1a2636;
+  --retinal-negative: #b06473;
+  --retinal-warning-fg: #87500d;
+  --retinal-warning-bg: #fcf0d9;
+}
+:root[data-theme='dark'] {
+  --retinal-dark: #050505;
+  --retinal-overlay: #101010;
+  --retinal-negative: #d68698;
+  --retinal-warning-fg: #f2ce98;
+  --retinal-warning-bg: #3b2b18;
+}
+
+:root[data-theme='dark'] .retinal-dialog::backdrop { background: var(--overlay); }
+:root[data-theme='dark'] .retinal-danger-button { color: #190505; }
+.retinal-workbench { display: grid; grid-template-columns: minmax(0, 1.57fr) minmax(285px, 1fr); gap: 20px; align-items: stretch; }
+.retinal-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.retinal-intake, .retinal-protocol { min-width: 0; }
+.retinal-protocol { display: flex; flex-direction: column; align-items: stretch; }
+.retinal-protocol .retinal-primary-action { margin-top: 16px; }
+.retinal-fields { display: grid; gap: 13px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.retinal-protocol .retinal-fields { margin-bottom: 14px; }
+.retinal-field { display: grid; gap: 6px; font-size: 12px; font-weight: 670; color: var(--muted); }
+.retinal-field select, .retinal-field input { width: 100%; min-height: 40px; }
+.retinal-field select { padding-right: 29px; }
+.retinal-option { display: grid; grid-template-columns: 21px minmax(0, 1fr) 17px; align-items: center; gap: 10px; padding: 12px; background: var(--surface-secondary, var(--surface-2)); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.retinal-option:hover { border-color: color-mix(in srgb, var(--primary, var(--accent)) 36%, var(--line)); }
+.retinal-option-icon { color: var(--primary, var(--accent)); }
+.retinal-option strong, .retinal-option small { display: block; }
+.retinal-option strong { font-size: 13px; }
+.retinal-option small { color: var(--muted); font-size: 11px; line-height: 1.45; margin-top: 3px; }
+.retinal-option input { margin: 0; width: 16px; height: 16px; accent-color: var(--primary, var(--accent)); }
+.retinal-primary-action { min-height: 44px; justify-content: flex-start !important; width: 100%; }
+.retinal-primary-action svg:last-child:not(:first-child) { margin-left: auto; }
+.retinal-progress { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.retinal-model-readiness { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; padding: 12px; align-items: start; border: 1px solid var(--line); border-radius: 12px; }
+.retinal-model-readiness > svg { color: var(--primary, var(--accent)); }
+.retinal-model-readiness strong, .retinal-model-readiness small { display: block; overflow-wrap: anywhere; }
+.retinal-model-readiness strong { font-size: 12px; }
+.retinal-model-readiness small { margin-top: 3px; color: var(--muted); font-size: 11px; }
+.fundus-drop { --drop-tint: color-mix(in srgb, var(--primary-soft, var(--mint)) 55%, var(--surface, white)); position: relative; display: flex; flex-direction: column; min-height: 300px; border: 1px dashed color-mix(in srgb, var(--primary, var(--accent)) 33%, var(--line)); border-radius: 16px; overflow: hidden; background: var(--drop-tint); }
+.fundus-drop-active { border-style: solid; border-color: var(--primary, var(--accent)); background: var(--primary-soft, var(--mint)); }
+.fundus-drop-content { text-align: center; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 16px; }
+.retinal-upload-mark { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--surface, white); color: var(--primary, var(--accent)); border: 1px solid var(--line); box-shadow: 0 5px 20px color-mix(in srgb, var(--primary, var(--accent)) 11%, transparent); }
+.fundus-drop-content h3 { margin-top: 14px; font-size: 17px; font-weight: 760; letter-spacing: -.025em; }
+.fundus-drop-content p { margin: 4px 0 14px; font-size: 12px; color: var(--muted); }
+.fundus-drop-content small { margin-top: 11px; font-size: 11px; color: var(--muted); }
+.fundus-drop-filled { border-style: solid; border-color: var(--line); background: var(--surface-secondary, var(--surface-2)); }
+.fundus-preview-stage { flex: 1; display: grid; place-items: center; min-height: 240px; padding: 15px; background: radial-gradient(ellipse at center, var(--retinal-overlay), var(--retinal-dark) 80%); }
+.fundus-preview-stage img { display: block; max-width: 100%; width: auto; max-height: 290px; object-fit: contain; border-radius: 5px; }
+.fundus-filebar { display: grid; grid-template-columns: 35px minmax(0, 1fr) 36px; align-items: center; gap: 9px; padding: 10px 12px; }
+.retinal-file-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--primary-soft, var(--mint)); color: var(--primary, var(--accent)); flex-shrink: 0; }
+.fundus-filemeta strong, .fundus-filemeta small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fundus-filemeta strong { font-size: 13px; }
+.fundus-filemeta small { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.fundus-drop .file-input { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.retinal-practice-note { display: flex; align-items: flex-start; gap: 8px; color: var(--muted); font-size: 12px; }
+.retinal-practice-note svg { color: var(--accent-ink, var(--accent-deep)); flex-shrink: 0; }
+.retinal-results { display: grid; gap: 20px; }
+#result, #gradcam { scroll-margin-block-start: 100px; }
+.retinal-result-grid { display: grid; grid-template-columns: minmax(205px, .65fr) minmax(0, 1.35fr); gap: 14px; }
+.retinal-result-class { display: grid; gap: 5px; padding: 18px; align-content: start; border: 1px solid var(--line); border-radius: 13px; background: var(--primary-soft, var(--mint)); }
+.retinal-result-icon { color: var(--accent-ink, var(--accent-deep)); margin-bottom: 4px; }
+.retinal-result-class > p, .retinal-result-class > span:last-child { color: var(--muted); font-size: 12px; }
+.retinal-result-class > strong { font-family: var(--heading-font, inherit); font-size: clamp(25px, 4vw, 37px); font-weight: 770; line-height: 1.15; letter-spacing: -.04em; margin: 1px 0 7px; }
+.retinal-result-class code { margin-left: 3px; overflow-wrap: anywhere; }
+.retinal-scores { display: grid; gap: 12px; align-content: center; padding: 17px; border: 1px solid var(--line); border-radius: 13px; }
+.retinal-scores-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 9px; }
+.retinal-scores-heading h3 { font-size: 14px; font-weight: 750; }
+.retinal-scores-heading span { font-size: 11px; color: var(--muted); }
+.retinal-score-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: var(--muted); font-size: 12px; }
+.retinal-score-label strong { color: var(--foreground, var(--ink)); font-size: 15px; font-variant-numeric: tabular-nums; }
+.retinal-score-track { height: 9px; position: relative; background: var(--surface-secondary, var(--surface-2, #e6eeee)); border-radius: 6px; margin-top: 4px; }
+.retinal-score-fill { display: block; height: 100%; border-radius: inherit; background: var(--primary, var(--accent)); opacity: .88; }
+.retinal-threshold-marker { position: absolute; transform: translateX(-50%); width: 2px; height: 15px; background: var(--foreground, var(--ink)); border-radius: 2px; top: -3px; outline: 1px solid var(--surface, white); }
+.retinal-threshold-key { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.retinal-threshold-key i { display: inline-block; width: 2px; height: 10px; border-radius: 2px; background: var(--foreground, var(--ink)); }
+.retinal-threshold-key b { color: var(--foreground, var(--ink)); }
+.retinal-interpretation { display: flex; gap: 10px; padding: 14px 0; margin-top: 5px; }
+.retinal-interpretation svg { color: var(--accent-ink, var(--accent-deep)); flex-shrink: 0; margin-top: 2px; }
+.retinal-interpretation h3 { font-weight: 760; font-size: 14px; margin-bottom: 3px; }
+.retinal-interpretation p, .retinal-prose { color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 78ch; }
+.retinal-link-row, .retinal-row-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.retinal-reading-list { margin: 8px 0; }
+.retinal-reading-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding: 7px 0; font-size: 12px; }
+.retinal-reading-list dt { color: var(--muted); }
+.retinal-reading-list dd { font-weight: 680; margin: 0; text-align: right; overflow-wrap: anywhere; min-width: 0; font-variant-numeric: tabular-nums; }
+.retinal-status { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; font-size: 11px; font-weight: 740; padding: 4px 7px; }
+.retinal-status-neutral { background: var(--surface-secondary, var(--surface-2)); color: var(--muted); }
+.retinal-status-warning { background: var(--retinal-warning-bg); color: var(--retinal-warning-fg); }
+.retinal-flag-list { margin: 7px 0; display: grid; gap: 3px; padding-left: 18px; font-size: 12px; list-style: disc; }
+.retinal-disclosure { margin-top: 12px; padding: 9px; background: var(--surface-secondary, var(--surface-2)); border: 1px solid var(--line); border-radius: 8px; }
+.retinal-disclosure summary { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 680; cursor: pointer; }
+.retinal-disclosure summary::after { content: '+'; margin-left: auto; font-size: 16px; line-height: 1; }
+.retinal-disclosure[open] summary::after { content: '−'; }
+.retinal-disclosure p { color: var(--muted); font-size: 12px; margin-top: 7px; }
+.retinal-viewer-note, .retinal-viewer-footer > p { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 6px; }
+.retinal-viewer-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0 0 12px; }
+.retinal-viewer-controls label { display: flex; flex: 1 0 auto; align-items: center; gap: 8px; min-height: 39px; padding: 6px 9px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; background: var(--surface-secondary, var(--surface-2)); font-size: 12px; }
+.retinal-viewer-controls label svg { color: var(--primary, var(--accent)); }
+.retinal-viewer-controls input { min-width: 60px; width: clamp(68px, 13vw, 125px); accent-color: var(--primary, var(--accent)); }
+.retinal-viewer-controls output { min-width: 34px; color: var(--foreground, var(--ink)); font-variant-numeric: tabular-nums; }
+.retinal-compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.retinal-compare-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.retinal-compare-1 { grid-template-columns: minmax(0, 1fr); }
+.retinal-frame { min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface-secondary, var(--surface-2)); }
+.retinal-frame figcaption { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 4px 7px 4px 10px; color: var(--foreground, var(--ink)); font-size: 11px; font-weight: 700; }
+.retinal-frame figcaption span { display: flex; align-items: center; gap: 6px; }
+.retinal-frame figcaption span svg { color: var(--primary, var(--accent)); }
+.retinal-viewport { position: relative; aspect-ratio: 1; background: var(--retinal-dark); overflow: auto; scrollbar-width: thin; color-scheme: dark; }
+.retinal-viewport-zoomed { cursor: grab; }
+.retinal-viewport-zoomed:active { cursor: grabbing; }
+.retinal-image-layer { position: relative; aspect-ratio: 1; display: block; }
+.retinal-image-layer img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.retinal-overlay-layer { position: absolute; inset: 0; pointer-events: none; }
+.retinal-viewer-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0 4px; }
+.retinal-inline-meta { display: flex; flex-wrap: wrap; gap: 9px 18px; }
+.retinal-inline-meta dt { font-size: 10.5px; color: var(--muted); }
+.retinal-inline-meta dd { margin: 2px 0 0; font-size: 12px; font-weight: 700; }
+.retinal-dialog { margin: auto; padding: 16px; width: min(calc(100% - 28px), 530px); max-height: calc(100vh - 28px); border: 1px solid var(--line); border-radius: 15px; background: var(--surface, white); color: var(--foreground, var(--ink)); box-shadow: 0 16px 60px #0004; }
+.retinal-dialog::backdrop { background: #081018ba; backdrop-filter: blur(3px); }
+.retinal-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 9px; margin-bottom: 8px; }
+.retinal-dialog header h2, .retinal-dialog header h3 { font-size: 17px; font-weight: 760; }
+.retinal-image-dialog { width: min(100% - 28px, 82vh); padding: 13px; }
+.retinal-image-dialog .retinal-viewport { border-radius: 9px; }
+.retinal-delete-dialog p { font-size: 13px; line-height: 1.6; color: var(--muted); margin-bottom: 12px; }
+.retinal-delete-dialog .retinal-link-row { justify-content: flex-end; }
+.retinal-danger-button { background: var(--danger, #a63438); color: #fff; }
+.retinal-delete { color: var(--danger, #a63438) !important; }
+.retinal-record-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 14px; }
+.retinal-record-controls .retinal-field { min-width: 130px; }
+.retinal-search { flex: 1 1 200px; }
+.retinal-search span { position: relative; display: block; }
+.retinal-search span svg { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.retinal-search input { padding-left: 33px !important; }
+.retinal-record-table { border: 1px solid var(--line); border-radius: 10px; }
+.retinal-record-table th, .retinal-record-table td { padding: 10px 8px; white-space: nowrap; }
+.retinal-record-table td small, .retinal-record-table th small { display: block; margin-top: 4px; color: var(--muted); font-weight: 500; }
+.retinal-record-table code { font-size: 11px; }
+.retinal-pagination { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.retinal-pagination > span { margin-right: auto; color: var(--muted); font-size: 12px; }
+.retinal-empty { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 22px 18px; border: 1px dashed var(--line); border-radius: 11px; background: var(--surface-secondary, var(--surface-2)); }
+.retinal-empty-icon { display: grid; place-items: center; height: 49px; width: 49px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface, white); color: var(--primary, var(--accent)); }
+.retinal-empty h3 { font-size: 16px; font-weight: 760; }
+.retinal-empty p { font-size: 12px; color: var(--muted); max-width: 38ch; line-height: 1.6; }
+.retinal-empty .button { margin-top: 6px; }
+.vascular-results { display: grid; gap: 13px; }
+.vascular-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 8px; }
+.vascular-stat { display: grid; align-content: start; gap: 4px; padding: 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-secondary, var(--surface-2)); }
+.vascular-stat > span { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 650; }
+.vascular-stat svg { color: var(--primary, var(--accent)); }
+.vascular-stat strong { font-size: 19px; font-variant-numeric: tabular-nums; }
+.vascular-stat small { color: var(--muted); font-size: 10.5px; line-height: 1.35; }
+.vascular-composition h3 { font-size: 13px; font-weight: 710; margin-bottom: 7px; }
+.vascular-composition-track, .vascular-class-track { display: flex; overflow: hidden; height: 10px; border-radius: 5px; background: var(--surface-secondary, var(--surface-2)); }
+.vascular-composition-track span, .vascular-class-track span { display: block; height: 100%; background: var(--primary, var(--accent)); }
+.vascular-composition-track span + span { background: color-mix(in srgb, var(--primary, var(--accent)) 45%, var(--surface, white)); }
+.vascular-legend { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 10.5px; margin-top: 7px; }
+.vascular-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.vascular-legend span::before { content: ''; width: 8px; height: 8px; border-radius: 2px; background: var(--primary, var(--accent)); }
+.vascular-legend span:nth-child(2)::before { background: color-mix(in srgb, var(--primary, var(--accent)) 45%, var(--surface, white)); }
+.vascular-legend span:nth-child(3)::before { background: var(--surface-secondary, var(--surface-2)); border: 1px solid var(--line); }
+.vascular-class-bars { margin: 12px 0; display: grid; gap: 12px; }
+.vascular-class-bars > div > div:first-child { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; font-size: 12px; margin-bottom: 4px; }
+.vascular-class-bars small { color: var(--muted); font-size: 10px; }
+.vascular-class-bars > div:nth-child(2) .vascular-class-track span { background: color-mix(in srgb, var(--primary, var(--accent)) 64%, #8794bd); }
+.vascular-correlation :is(td,th) { min-width: 28px; font-size: 11px; padding: 7px; }
+.retinal-method { display: grid; gap: 12px; }
+.retinal-method > div { display: flex; gap: 8px; align-items: flex-start; }
+.retinal-method > div > span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--primary-soft, var(--mint)); color: var(--primary, var(--accent)); flex-shrink: 0; }
+.retinal-method strong { font-size: 13px; }
+.retinal-method p { font-size: 12px; line-height: 1.55; color: var(--muted); }
+.report-index-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 11px; }
+.report-index-card { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-secondary, var(--surface-2)); }
+.report-index-card h3 { font-size: 13px; font-weight: 710; }
+.report-index-card p, .report-index-card small { color: var(--muted); font-size: 11.5px; margin-top: 3px; }
+.report-index-card .button { grid-column: 2; justify-self: start; }
+.report-document-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.research-document { width: min(100%, 925px); justify-self: center; color: var(--foreground, var(--ink)); background: var(--surface, white); border: 1px solid var(--line); border-radius: 14px; padding: clamp(15px, 3vw, 31px); }
+.research-document-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 11px; }
+.research-document-header > span { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 760; }
+.research-document-header svg { color: var(--primary, var(--accent)); }
+.research-document-header small { color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.research-document-title { padding: 16px 0; }
+.research-document-title h2 { font-size: clamp(23px, 4vw, 37px); font-weight: 740; letter-spacing: -.055em; }
+.research-document-title p { font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.report-document-summary { display: grid; grid-template-columns: minmax(155px, .6fr) minmax(0, 1.4fr); gap: 12px; padding: 13px; background: var(--surface-secondary, var(--surface-2)); border: 1px solid var(--line); border-radius: 10px; }
+.report-document-summary h3 { font-size: 13px; color: var(--muted); }
+.report-document-summary strong { font-size: 29px; font-weight: 750; letter-spacing: -.045em; }
+.research-document > section, .report-detail-grid { margin-bottom: 15px; }
+.research-document section > h3 { font-size: 14px; font-weight: 750; }
+.research-document > section > p, .research-document footer { font-size: 12px; line-height: 1.6; color: var(--muted); }
+.research-document-images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 8px 0; }
+.research-document-images img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 6px; background: var(--retinal-dark); }
+.research-document-images figcaption { margin-top: 4px; font-size: 11px; }
+.research-document footer { border-top: 1px solid var(--line); padding-top: 10px; }
+@media (min-width: 1450px) { .fundus-drop { min-height: 335px; } }
+@media (max-width: 840px) {
+  .retinal-workbench, .retinal-two-col { grid-template-columns: 1fr; gap: 14px; }
+  .retinal-results { gap: 14px; }
+}
+@media (max-width: 585px) {
+  .retinal-result-grid, .report-document-summary { grid-template-columns: 1fr; gap: 9px; }
+  .retinal-compare { grid-template-columns: 1fr; }
+  .retinal-viewer-controls label { flex: 1 0 100%; }
+  .retinal-viewer-controls input { flex: 1; }
+  .retinal-result-panel .panel-header { flex-wrap: wrap; }
+  .fundus-drop { min-height: 245px; }
+  .retinal-readings { overflow-wrap: anywhere; }
+  .retinal-pagination { justify-content: flex-start; }
+  .retinal-pagination > span { flex: 1 0 100%; }
+  .research-document-images { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media print {
+  :root:has(.research-document) { background: #fff !important; color-scheme: light; }
+  body:has(.research-document) { --foreground: #14232e; --muted: #435562; --surface: #fff; --surface-secondary: #f4f8f8; --line: #ced9dd; --primary: #08756c; background: #fff !important; color-scheme: light; }
+  body:has(.research-document) :is(.sidebar, .topbar, .app-sidebar, .app-header, .presentation-controls, .presentation-bar, .retinal-no-print, .skip-link) { display: none !important; }
+  body:has(.research-document) :is(.main-area, .content, .app-main, .app-content) { display: block; margin: 0 !important; padding: 0 !important; }
+  body:has(.research-document) .shell { min-height: 0; }
+  .research-document { width: 100%; max-width: none; padding: 0; border: 0; border-radius: 0; color: var(--foreground); box-shadow: none; print-color-adjust: exact; }
+  .research-document .report-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .research-document > section, .research-document figure, .research-document .report-detail-grid > section { break-inside: avoid; }
+}
