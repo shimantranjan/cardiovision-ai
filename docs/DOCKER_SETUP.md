@@ -33,6 +33,7 @@ For Application-Only or Quick Demo mode, the same manual commands use only `dock
 | Symptom | Check |
 | --- | --- |
 | Docker cannot connect | Finish Docker Desktop setup or start Docker Engine, then run `docker info`. |
+| Docker reports a read-only filesystem | Check Docker Desktop storage and host disk space. A Desktop restart interrupts running containers. After recovery, rerun the launcher and verify that SQLite is writable. |
 | The port is already allocated | Set `CARDIOVISION_PORT=8081` in `.env` and start again. |
 | A bind mount cannot be created | Confirm the host folder exists and Docker can share it. The model and experiment folders default to `models/` and `experiments/`. |
 | API cannot write a mounted artifact | Make sure the Docker image UID and GID match your user on POSIX hosts and that the mount is writable. Keep the IDs consistent across starts for the SQLite volume. |

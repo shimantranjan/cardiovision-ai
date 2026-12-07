@@ -11,7 +11,7 @@ WORKDIR /workspace
 COPY requirements.txt requirements-training.txt requirements-docker.txt ./
 RUN --mount=type=cache,target=/root/.cache/pip \
     export PIP_CACHE_DIR=/root/.cache/pip \
-    && python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu \
+    && python -m pip install --no-deps --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu \
         --constraint requirements-docker.txt torch torchvision \
     && python -m pip install --only-binary=:all: --constraint requirements-docker.txt --requirement requirements.txt
 

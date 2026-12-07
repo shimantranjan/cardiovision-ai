@@ -200,6 +200,7 @@ try {
     }
   }
   await overview()
+  assert.match(await hero.evaluate(element => getComputedStyle(element, '::before').backgroundImage), /retina-hero\.webp/)
   await page.getByRole('button', { name: 'Open navigation' }).click()
   await page.getByRole('dialog', { name: 'Workspace navigation' }).getByRole('link', { name: 'Dataset Intelligence' }).click()
   await heading('Dataset intelligence')
