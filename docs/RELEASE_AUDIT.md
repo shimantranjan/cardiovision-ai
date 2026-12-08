@@ -29,6 +29,14 @@ Release base `be4952fcee9b6f02537565b7e1c106eb22e4e6e8` on `main` at the configu
 
 The frozen model's held-out ROC-AUC remains **0.705** and specificity remains **4.7%**. The separate full-backbone result of **0.840 ROC-AUC** is validation only. The checkpoint, cutoff, and evaluation results are unchanged.
 
+## Synchronization check on 8 December 2026
+
+- **Passed** — The local release source at `075f831` and its outgoing commits were checked for secrets, private assets, and oversized files. The source snapshot had 117 tracked files totaling about 1.85 MB. Its largest file was a 513,482-byte dashboard screenshot. The notebook source is present with execution outputs cleared. Original working notebooks remain local and unstaged. Earlier published Git history retains patient-linked notebook outputs.
+- **Passed** — The credential-pattern scan covered 139 unique Git history blobs and returned no matches for the checked patterns. The proposed release snapshot had no detected patient IDs or eye-image filenames, raw images, model binaries, databases, or private environment files. IDE files, editor swap files, and alternate `.env` files are now ignored.
+- **Passed** — The rerun passed 32 Python tests, 6 frontend unit tests, the production frontend build, the TypeScript check, both Compose configuration checks, Bash launcher syntax, and the npm and pinned Python advisory scans. Chrome exercised all ten routes, real inference, Grad-CAM, vascular analysis, the PDF report, and all eight presentation stages using isolated local storage.
+- **Blocked** — Docker Desktop currently reports `Paused (manual)`. The earlier research and clean-clone builds also encountered read-only Docker metadata storage. The host reported about 1.5 GiB free. The latest images, research startup, and persistence across container restarts still require a working Docker engine. No destructive Docker cleanup was used.
+- **Blocked** — The configured repository is `https://github.com/shimantranjan/cardiovision-ai.git`, branch `main`. The remote hash still matches the release base above. Publication and post-push verification remain gated on Docker.
+
 ## GitHub status
 
 The configured `origin/main` matched the release base. The publication gate requires a successful final container build and runtime verification. See the current release commit status below.

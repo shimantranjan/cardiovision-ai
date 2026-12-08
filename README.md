@@ -2,25 +2,41 @@
 
 CardioVision AI is a local research workspace for studying whether retinal fundus photographs carry signals associated with a carotid intima-media thickness (CIMT) classification label. It combines EfficientNet-B0, exploratory vessel measurements, patient-level evaluation, and an interactive analysis dashboard. Its model outputs are intended for research use.
 
+The research question is whether retinal image signals predict a CIMT-derived class on an independent patient split. The workspace lets a reviewer trace each prediction to the active checkpoint, inspect Grad-CAM and exploratory vascular features, and distinguish validation metrics from held-out evaluation.
+
 ## Team quickstart
 
-Install Docker Desktop or Docker Engine with Compose and clone this repository. Double-click `START_CARDIOVISION.command` on macOS or `START_CARDIOVISION.bat` on Windows. On Linux, run `./scripts/start.sh`. The launcher verifies the services and opens [http://localhost:8080](http://localhost:8080).
+Install Docker Desktop on macOS or Windows, or Docker Engine with the Compose v2 plugin on Linux. Clone the team repository.
+
+```bash
+git clone https://github.com/shimantranjan/cardiovision-ai.git
+cd cardiovision-ai
+```
+
+Double-click `START_CARDIOVISION.command` on macOS or `START_CARDIOVISION.bat` on Windows. On Linux, run `./scripts/start.sh`. The launcher builds the images, checks available assets, waits for service readiness, and opens the configured dashboard. The manual command for a fresh base deployment is `docker compose up --build --wait`. For manual launches with private host mounts on macOS or Linux, set `CARDIOVISION_UID="$(id -u)"` and `CARDIOVISION_GID="$(id -g)"` in the environment before starting Compose.
+
+The default configuration runs without a `.env`. To customize it, make a local copy of `.env.example` named `.env`. Set `CARDIOVISION_PORT` to choose another host port and `CARDIOVISION_RESEARCH=1` to enable the research deployment in the launchers. Set `CARDIOVISION_DATASET_HOST` if the authorized cohort is stored outside the default location.
 
 A fresh checkout can run in Application-Only mode. Add the three approved assets to enable real inference in Quick Demo. Enable Full Research and point it at the existing read-only dataset to use audited cohorts and training. [Team setup](docs/TEAM_SETUP.md) · [Model assets](docs/ASSET_MANIFEST.md) · [Release verification](docs/RELEASE_AUDIT.md)
 
-## Start locally
+| Service | Docker URL | Native development URL |
+| --- | --- | --- |
+| Research dashboard | [localhost:8080](http://localhost:8080) | [127.0.0.1:5173](http://127.0.0.1:5173) |
+| Backend health | [localhost:8080/api/v1/health](http://localhost:8080/api/v1/health) | [127.0.0.1:8000/api/v1/health](http://127.0.0.1:8000/api/v1/health) |
+| Interactive API docs | [localhost:8080/docs](http://localhost:8080/docs) | [127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) |
 
-Use Python 3.11 or later and Node.js 22 or later. Reuse your Python environment if it already has the project dependencies.
+## Native development
+
+For development outside Docker, use Python 3.11 or later, Node.js 22 or later, and Make. Reuse a Python environment that already has the project dependencies.
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 npm --prefix frontend ci
-python -m src.data
 ```
 
-Open two terminals at the repository root with the Python environment active in the first.
+Run `python -m src.data` when the authorized local dataset is available. Open two terminals at the repository root with the Python environment active in the first.
 
 ```bash
 make api
@@ -71,6 +87,26 @@ flowchart LR
     API <--> DB[(SQLite)]
     API <--> UI[React research dashboard]
 ```
+
+### Application components
+
+| Layer | Implementation |
+| --- | --- |
+| Frontend | React and TypeScript run in Vite during development. React Router connects the dashboard, analysis, experiments, and presentation flow. The typed API client and TanStack Query load records, and Recharts presents experiment metrics. Nginx serves the production bundle and proxies API requests on the same origin. |
+| Backend | FastAPI and Pydantic expose versioned endpoints in `app/main.py`. `app/services.py` validates uploads and reuses the selected inference model. `app/database.py` persists records with SQLAlchemy and SQLite, and `app/training.py` supervises background jobs. |
+| Research | PyTorch and TorchVision provide EfficientNet-B0 and Grad-CAM. OpenCV supports image quality and vascular processing. Scikit-learn supports classical experiments. `src/data` verifies image metadata and patient splits, and `src/evaluation` records validation and held-out results. |
+
+### API endpoints
+
+| Workflow | Endpoint under `/api/v1` |
+| --- | --- |
+| Verify readiness | `GET /health`, `GET /system/status?verify_model=true` |
+| Review the audited dataset | `GET /dataset/audit` |
+| Analyze an image | `POST /predictions`, `POST /vascular/analyze` |
+| Open analysis records | `GET /predictions/history`, `GET /predictions/{id}/report` |
+| Run experiments and view metrics | `POST /training/jobs`, `GET /experiments`, `GET /evaluation/metrics` |
+
+For upload fields, response schemas, and dataset, model, and logging routes, see the [API reference](docs/API.md).
 
 ### Train and evaluate
 
@@ -175,6 +211,8 @@ The header also offers **Light**, **Dark**, and **System** appearances. The over
 
 The production frontend proxies `/api` to the internal API service. Docker uses CPU PyTorch and a persistent SQLite volume. The research override mounts the configured host dataset read-only. For native MPS or CUDA, use the relevant native PyTorch build. [Docker setup](docs/DOCKER_SETUP.md) · [Deployment architecture](docs/DEPLOYMENT_ARCHITECTURE.md)
 
+If startup fails, run `docker info`, `docker compose ps --all`, and `docker compose logs --no-color --tail 80 api frontend`. Set `CARDIOVISION_PORT=8081` in `.env` if another service already uses port 8080. Use System Settings or the readiness endpoints above to check SQLite, the active checkpoint, and the dataset. [Team troubleshooting](docs/TEAM_SETUP.md#troubleshooting)
+
 ### Tests
 
 ```bash
@@ -185,6 +223,14 @@ docker compose config -q
 ```
 
 With both local servers running against the verified dataset, use `npm --prefix frontend run test:browser`. Install Chromium for the browser driver or set `CHROME_PATH` to an installed Chrome binary. Set `CARDIOVISION_TEST_FUNDUS` to an eligible training image to exercise real inference, Grad-CAM, reports, and the complete presentation. The browser checks all routes, theme persistence and system preference, keyboard controls, responsive layouts, API connectivity, file validation, and offline states.
+
+## Team contributions and privacy
+
+1. Work on a branch based on the team's current `main`. Keep changes scoped to the feature or fix and preserve other contributors' local work.
+2. Run the relevant tests above and record the environment and results in the change description. Use synthetic fixtures for public tests.
+3. Review `git diff` before staging, stage specific files, then inspect `git diff --cached` and the staged file list before sharing the change. Notebook contributions should contain source and approved aggregate results. Clear patient-linked cell outputs from the proposed Git version and keep the original research copy in authorized storage.
+
+Keep raw images, patient-linked manifests and outputs, private reports, local databases, checkpoints, and `.env` values in authorized local or team storage. Use the checked-in `.env.example` for shared configuration examples. Upload images only within the trusted local workspace. The default media retention is zero hours, and Docker publishes the dashboard on the host loopback interface.
 
 ## Research limitations and roadmap
 

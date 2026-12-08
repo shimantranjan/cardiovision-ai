@@ -5,9 +5,14 @@ Each team member runs a private copy on their own computer. The launcher builds 
 ## One-time setup
 
 1. Install Docker Desktop with Compose v2 on a compatible macOS or Windows system. On Linux, install Docker Engine with the Compose v2 plugin and make sure your normal account can access it.
-2. Clone the team's CardioVision AI repository from GitHub. Open the folder containing `START_CARDIOVISION.command` and `START_CARDIOVISION.bat`.
+2. Clone the team's CardioVision AI repository from GitHub using the commands below. Open the folder containing `START_CARDIOVISION.command` and `START_CARDIOVISION.bat`.
 3. For real retinal inference, obtain the authorized model bundle and checksum from the team. Follow the [asset installation instructions](ASSET_MANIFEST.md).
 4. For full research, obtain the CIMT dataset through authorized team storage and enable research mode as described below.
+
+```bash
+git clone https://github.com/shimantranjan/cardiovision-ai.git
+cd cardiovision-ai
+```
 
 Docker supplies the application dependencies. On the first launch, building the images uses internet access and Docker disk space. A working `.env` is optional. Copy `.env.example` to `.env` when you need a different port, artifact location, retention setting, or research mode.
 
@@ -21,7 +26,15 @@ Docker supplies the application dependencies. On the first launch, building the 
 
 If Docker Desktop is installed but stopped, the macOS and Windows start launchers open it and wait for the Engine. Complete any first-run Docker Desktop prompts. On Linux, start the Engine first if it is stopped.
 
+For a manual base launch with Docker already running, use `docker compose up --build --wait` from the repository root. When manually attaching private host files on macOS or Linux, first run `export CARDIOVISION_UID="$(id -u)" CARDIOVISION_GID="$(id -g)"`. The launcher handles these IDs, asset preparation, and browser startup.
+
 The launcher prints the actual browser URL after it verifies the frontend and API. The default URL applies to the computer where you started the launcher. Each teammate opens that address on their own computer. To restart, run the stop launcher and then the start launcher. Stopping preserves the application database, prediction history, authorized local files, and experiment artifacts. Use `./scripts/start.sh --no-browser` on a headless Linux host, or run `START_CARDIOVISION.bat -NoBrowser` in Command Prompt.
+
+| Browser check | Default URL |
+| --- | --- |
+| Dashboard | [localhost:8080](http://localhost:8080) |
+| Backend health and database readiness | [localhost:8080/api/v1/health](http://localhost:8080/api/v1/health) |
+| Interactive API documentation | [localhost:8080/docs](http://localhost:8080/docs) |
 
 ## Choose the available workflow
 

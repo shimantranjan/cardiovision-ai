@@ -24,6 +24,10 @@ build/
 frontend/coverage/
 
 .ipynb_checkpoints/
+.idea/
+.vscode/
+*.iml
+*.swp
 .DS_Store
 *.log
 *.sqlite
@@ -35,4 +39,5 @@ frontend/coverage/
 
 .env
 .env.*
+*.env
 !.env.example
