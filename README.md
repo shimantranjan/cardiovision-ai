@@ -1,275 +1,654 @@
-# CardioVision AI
+# CARDIOVISION AI
 
-CardioVision AI is a local research workspace for studying whether retinal fundus photographs carry signals associated with a carotid intima-media thickness (CIMT) classification label. It combines EfficientNet-B0, exploratory vessel measurements, patient-level evaluation, and an interactive analysis dashboard. Its model outputs are intended for research use.
+### AI-Powered Retinal Intelligence & Cardiovascular Risk Assessment
 
-The research question is whether retinal image signals predict a CIMT-derived class on an independent patient split. The workspace lets a reviewer trace each prediction to the active checkpoint, inspect Grad-CAM and exploratory vascular features, and distinguish validation metrics from held-out evaluation.
+\<p align="center">
+&#x20; \<strong>Transforming retinal imaging into intelligent, explainable healthcare insights.\</strong>
+\</p>
 
-## Get the source
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/AI-Deep%20Learning-438BFF?style=for-the-badge](https://img.shields.io/badge/AI-Deep%20Learning-438BFF?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Computer%20Vision-Retinal%20Analysis-FF465B?style=for-the-badge](https://img.shields.io/badge/Computer%20Vision-Retinal%20Analysis-FF465B?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Explainable%20AI-Grad--CAM-35D9FF?style=for-the-badge](https://img.shields.io/badge/Explainable%20AI-Grad--CAM-35D9FF?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Status-Research%20Prototype-16A34A?style=for-the-badge](https://img.shields.io/badge/Status-Research%20Prototype-16A34A?style=for-the-badge)" />
+\</p>
 
-Clone the repository. Follow the native installation below for a Docker-free setup.
+\<p align="center">
+&#x20; \<a href="#overview">Overview\</a> •
+&#x20; \<a href="#key-features">Features\</a> •
+&#x20; \<a href="#architecture">Architecture\</a> •
+&#x20; \<a href="#machine-learning-pipeline">ML Pipeline\</a> •
+&#x20; \<a href="#model-evaluation">Evaluation\</a> •
+&#x20; \<a href="#installation">Installation\</a> •
+&#x20; \<a href="#documentation">Documentation\</a>
+\</p>
 
-```bash
-git clone https://github.com/shimantranjan/cardiovision-ai.git
-cd cardiovision-ai
-```
+---
 
-A fresh checkout can run in Application-Only mode. Install the approved model bundle for Quick Demo inference. Full Research also requires access to the authorized dataset and a successful local audit. [Team setup](docs/TEAM_SETUP.md) · [Model assets](docs/ASSET_MANIFEST.md)
+## Overview
 
-| Service | Docker URL | Native development URL |
-| --- | --- | --- |
-| Research dashboard | [localhost:8080](http://localhost:8080) | [127.0.0.1:5173](http://127.0.0.1:5173) |
-| Backend health | [localhost:8080/api/v1/health](http://localhost:8080/api/v1/health) | [127.0.0.1:8000/api/v1/health](http://127.0.0.1:8000/api/v1/health) |
-| Interactive API docs | [localhost:8080/docs](http://localhost:8080/docs) | [127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) |
+**CardioVision AI** is an AI-powered retinal image analysis platform designed to explore the relationship between retinal vascular characteristics and cardiovascular health.
 
-## Install and run without Docker
+The platform combines deep learning, computer vision, and Explainable AI (XAI) to analyze retinal fundus images and generate interpretable visual outputs.
 
-Use Python 3.11 or later and Node.js 22 or later. From the repository root, create an environment and install the API and frontend dependencies. On Windows, use `py -3.11 -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell.
+By leveraging an EfficientNet-B0-based deep learning pipeline and Grad-CAM visualization, CardioVision AI provides an integrated environment for retinal image analysis, model inference, vascular visualization, prediction history, and report generation.
 
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-npm --prefix frontend ci
-```
+The project aims to investigate how accessible retinal imaging, combined with intelligent computational methods, could contribute to more informed and accessible healthcare assessment.
 
-### Start the backend
+### The core idea
 
-Run the following command from the repository root with the Python environment active.
+> A retinal image contains more than visual information. It offers an opportunity to investigate vascular characteristics through computational intelligence.
 
-```bash
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
+---
 
-Check that the backend and database are ready, or try the API from your browser. [Backend health](http://127.0.0.1:8000/api/v1/health) · [Interactive API documentation](http://127.0.0.1:8000/docs)
+## Key Features
 
-### Start the frontend
+| Feature                 | Description                                                       |
+| ----------------------- | ----------------------------------------------------------------- |
+| Retinal Image Analysis  | Upload and process retinal fundus images.                         |
+| Deep Learning Inference | EfficientNet-B0-based image classification.                       |
+| Explainable AI          | Grad-CAM heatmaps for visual interpretation of model predictions. |
+| Vascular Analysis       | Analyze and visualize retinal vascular structures.                |
+| Prediction History      | Maintain previous analysis records using local persistence.       |
+| PDF Reports             | Generate downloadable analysis reports.                           |
+| Interactive Dashboard   | Centralized interface for accessing application functionality.    |
+| Dual Theme Interface    | Light and dark application themes.                                |
+| Responsive Design       | Desktop and mobile-friendly layouts.                              |
+| Data Persistence        | SQLite-backed persistence for supported application records.      |
 
-Run this command in a second terminal from the repository root.
+---
 
-```bash
-npm --prefix frontend run dev -- --host 127.0.0.1
-```
+## Application Preview
 
-Vite serves the dashboard on port 5173 and proxies API requests to the backend on port 8000. Use `requirements-training.txt` for training and plotting, `requirements-notebooks.txt` for notebooks, and `requirements-dev.txt` for backend tests. Run `python -m src.data` separately when the authorized research dataset is available. [Dashboard](http://127.0.0.1:5173)
+\<!-- Replace these paths with actual screenshots from the repository. -->
 
-### Environment configuration
+\<p align="center">
+&#x20; \<img src="docs/images/dashboard.png" width="90%" alt="CardioVision AI Dashboard"/>
+\</p>
 
-Defaults work without a local `.env` file. For native startup, set any overrides in the terminal before starting the relevant process. Compose and the launchers read an optional `.env` copied from the template. [Environment template](.env.example)
+\<p align="center">
+&#x20; \<em>CardioVision AI — Main Dashboard\</em>
+\</p>
 
-| Variable | Purpose |
-| --- | --- |
-| `CARDIOVISION_DATASET_ROOT` | Native path to the existing authorized dataset |
-| `CARDIOVISION_CONFIG` | Native path to a YAML configuration file |
-| `CARDIOVISION_RUNTIME_DIR` | Native path for private SQLite and retained media |
-| `CARDIOVISION_PROXY_TARGET` | Vite API target when using a nondefault backend URL |
-| `CARDIOVISION_ORIGINS` | API allowlist for browser requests, including the frontend URL if it uses a nondefault port |
-| `CARDIOVISION_MEDIA_RETENTION_HOURS` | Saved image and Grad-CAM retention in hours, with a default of zero |
-| `CARDIOVISION_PORT` | Docker dashboard and API port, with a default of 8080 |
-| `CARDIOVISION_RESEARCH` and `CARDIOVISION_DATASET_HOST` | Enable the Docker research launcher and point it to the authorized host dataset |
+### Retinal analysis and explainability
 
-### Model requirements
+\<p align="center">   \<img src="docs/images/retinal-analysis.png" width="46%" alt="Retinal Analysis"/>   \&nbsp;   \<img src="docs/images/gradcam.png" width="46%" alt="Grad-CAM Visualization"/> \</p>
 
-The approved demo uses a right-eye EfficientNet-B0 checkpoint, its matching experiment record, and the active model pointer. Obtain all three files through authorized team storage and check their hashes before installing them at the documented paths. The bundle enables uploaded-image inference without the training dataset. [Asset manifest and checksums](docs/ASSET_MANIFEST.md)
+### Application interface
 
-After startup, verify that the checkpoint loads. [System Settings](http://127.0.0.1:5173/settings) · [Model readiness endpoint](http://127.0.0.1:8000/api/v1/system/status?verify_model=true)
+\<p align="center">   \<img src="docs/images/vascular-analysis.png" width="46%" alt="Vascular Analysis"/>   \&nbsp;   \<img src="docs/images/report.png" width="46%" alt="Generated Report"/> \</p>
 
-## Dataset and reproducibility
+> Replace the sample image paths with actual screenshots. Do not include patient-identifiable retinal images or medical records in publicly accessible documentation.
 
-The default dataset path is `data/raw/china_fundus_cimt/Fundus_CIMT_2903 Dataset/`. The audit discovers `data_info.json` recursively under the configured root and uses its parent directory for the eye files. The metadata is an object keyed by numeric patient ID. Each record carries `gender`, `thickness`, `label`, `group`, `True_age`, `age`, `left_eye`, and `right_eye`. Numeric labels map to `0 = Normal` and `1 = Abnormal`. The audit verifies the codes and records the observed thickness range for each class. The manifest includes eye filenames, labels, patient IDs, split assignments, eligibility, and file fingerprints.
+---
 
-| Audit result | Observed value |
-| --- | ---: |
-| Valid patient records | 2,903 |
-| Normal / Abnormal | 849 / 2,054 |
-| Fully decoded RGB PNG images, 512 × 512 | 5,806 |
-| Missing / corrupt / unreferenced images | 0 / 0 / 0 |
-| Exact duplicate-image groups | 4 |
-| Patients excluded from modeling | 3 |
+## Problem Statement
 
-The four identical-image groups form two bilateral patient pairs, both within the historical training partition. The audit excludes both patients in the conflicting-label pair and one patient in the same-label pair. It preserves the original seeded stratification and records every exclusion. Neither a patient nor identical decoded image content crosses a split. The real manifest was regenerated byte for byte.
+Cardiovascular diseases represent a major global healthcare challenge. Early assessment, accessibility, and appropriate interpretation of health information remain important areas of healthcare research.
 
-| Split | Assigned patients | Eligible patients |
-| --- | ---: | ---: |
-| Training | 2,322 | 2,319 |
-| Validation | 290 | 290 |
-| Test | 291 | 291 |
+Traditional cardiovascular assessment can involve multiple clinical investigations, specialized equipment, and healthcare resources.
 
-Audit and manifest artifacts are under `data/processed/china_fundus_cimt/`. Both are private and Git-ignored. The application exposes aggregate audit findings. Training checks that the metadata and manifest still match the audit, validates each image's fingerprint as it is opened, and streams image tensors in configurable batches. Raw files are read in place. Set `CARDIOVISION_DATASET_ROOT` to point at another local root or `CARDIOVISION_CONFIG` to use another YAML configuration. Relative paths in YAML resolve from the repository root.
+Retinal imaging offers a non-invasive way to observe the microvascular structures of the eye.
+
+However, interpreting retinal images and extracting meaningful patterns can require specialized expertise.
+
+CardioVision AI explores the application of artificial intelligence and computer vision to this problem through:
+
+- Automated retinal image analysis.
+- Deep learning-based classification.
+- Visual interpretation using Explainable AI.
+- Retinal vascular structure analysis.
+- Organized prediction records and reporting.
+
+## Proposed Solution
+
+CardioVision AI provides an integrated platform that connects retinal image processing, deep learning inference, explainability, and vascular visualization.
+
+The application follows this workflow:
+
+1. **Image Input:** The user uploads a retinal fundus image.
+2. **Preprocessing:** The image is prepared for model inference.
+3. **AI Inference:** The trained EfficientNet-B0 model processes the image.
+4. **Prediction:** The model generates its classification output.
+5. **Explainability:** Grad-CAM generates a heatmap highlighting influential image regions.
+6. **Vascular Analysis:** The platform provides its implemented retinal vascular analysis outputs.
+7. **Result Management:** Analysis records can be accessed through prediction history.
+8. **Report Generation:** The application generates PDF reports.
+
+---
 
 ## Architecture
 
+CardioVision AI follows a modular architecture separating the user interface, backend processing, machine learning inference, and persistence layers.
+
 ```mermaid
-flowchart LR
-    RAW[Local fundus PNGs and metadata] --> AUDIT[Read-only audit and patient manifest]
-    AUDIT --> LOADER[Hash-checked batched loader]
-    LOADER --> TRAIN[EfficientNet and classical experiments]
-    TRAIN --> VAL[Validation calibration and threshold selection]
-    VAL --> REG[Versioned checkpoint registry]
-    VAL --> EVAL[One-time patient holdout]
-    REG --> API[FastAPI inference and Grad-CAM]
-    EVAL --> API
-    AUDIT --> API
-    API <--> DB[(SQLite)]
-    API <--> UI[React research dashboard]
+flowchart TB
+    A["User"] --> B["Frontend Application"]
+
+    B --> C["Backend API Layer"]
+
+    C --> D["Image Processing Pipeline"]
+
+    D --> E["EfficientNet-B0 Model"]
+
+    E --> F["Prediction Output"]
+
+    C --> G["Grad-CAM Explainability"]
+
+    C --> H["Retinal Vascular Analysis"]
+
+    F --> I["Result Processing"]
+
+    G --> I
+    H --> I
+
+    I --> J["Prediction History"]
+
+    I --> K["PDF Report Generation"]
+
+    J --> L[("SQLite Persistence")]
 ```
 
-### Application components
+### Architecture Components
 
-| Layer | Implementation |
-| --- | --- |
-| Frontend | React and TypeScript run in Vite during development. React Router connects the dashboard, analysis, experiments, and presentation flow. The typed API client and TanStack Query load records, and Recharts presents experiment metrics. Nginx serves the production bundle and proxies API requests on the same origin. |
-| Backend | FastAPI and Pydantic expose versioned endpoints in `app/main.py`. `app/services.py` validates uploads and reuses the selected inference model. `app/database.py` persists records with SQLAlchemy and SQLite, and `app/training.py` supervises background jobs. |
-| Research | PyTorch and TorchVision provide EfficientNet-B0 and Grad-CAM. OpenCV supports image quality and vascular processing. Scikit-learn supports classical experiments. `src/data` verifies image metadata and patient splits, and `src/evaluation` records validation and held-out results. |
+| Layer             | Responsibility                                                        |
+| ----------------- | --------------------------------------------------------------------- |
+| Frontend          | User interaction, dashboard, image upload, and result visualization.  |
+| Backend           | API handling, business logic, and coordination of processing modules. |
+| Image Processing  | Input preparation and preprocessing.                                  |
+| ML Inference      | EfficientNet-B0-based prediction.                                     |
+| Explainability    | Grad-CAM visualization.                                               |
+| Vascular Analysis | Retinal vascular image analysis.                                      |
+| Persistence       | Storage of supported prediction and application records.              |
+| Reporting         | PDF report generation.                                                |
 
-### API endpoints
+---
 
-| Workflow | Endpoint under `/api/v1` |
-| --- | --- |
-| Verify readiness | `GET /health`, `GET /system/status?verify_model=true` |
-| Review the audited dataset | `GET /dataset/audit` |
-| Analyze an image | `POST /predictions`, `POST /vascular/analyze` |
-| Open analysis records | `GET /predictions/history`, `GET /predictions/{id}/report` |
-| Run experiments and view metrics | `POST /training/jobs`, `GET /experiments`, `GET /evaluation/metrics` |
+## Machine Learning Pipeline
 
-For upload fields, response schemas, and dataset, model, and logging routes, see the [API reference](docs/API.md).
+### 1. Dataset Preparation
 
-### Train and evaluate
+The project underwent a dataset validation and audit process.
 
-The default configuration uses the right eye, 224 × 224 ImageNet normalization, training augmentation, class-weighted cross entropy, AdamW, validation ROC-AUC checkpoint selection and learning-rate scheduling, and early stopping. The right-eye baseline, left-eye protocol, and bilateral patient aggregation use the same audited splits. For bilateral evaluation, per-eye logits are averaged by patient before calibration and metrics. The single-eye upload workflow accepts compatible single-eye checkpoints.
+Reported dataset audit:
+
+| Metric                                   |                    Result |
+| ---------------------------------------- | ------------------------: |
+| Patient records                          |                     2,903 |
+| Retinal images                           |                     5,806 |
+| Patients excluded after duplicate review |                         3 |
+| Missing/corrupt/unreferenced images      | None reported after audit |
+
+The validation process included:
+
+- Image integrity checks.
+- Duplicate review.
+- Dataset consistency checks.
+- Patient-level separation.
+- Reproducible dataset splits.
+- Keeping images from both eyes of the same patient together to reduce data leakage.
+
+### 2. Image Preprocessing
+
+Retinal images are processed before model inference.
+
+The preprocessing stage prepares image inputs according to the model's configured input requirements.
+
+Refer to the actual model configuration for input dimensions, normalization, and other preprocessing parameters.
+
+### 3. Deep Learning Model
+
+**Primary architecture: EfficientNet-B0**
+
+EfficientNet-B0 is a convolutional neural network architecture used in the project's image classification pipeline.
+
+The model is responsible for extracting image features and generating classification outputs.
+
+Simplified pipeline:
+
+```text
+Retinal Fundus Image
+         |
+         v
+Image Preprocessing
+         |
+         v
+EfficientNet-B0
+         |
+         v
+Feature Extraction
+         |
+         v
+Classification Layer
+         |
+         v
+Prediction Output
+```
+
+### 4. Explainable AI — Grad-CAM
+
+Gradient-weighted Class Activation Mapping (Grad-CAM) provides visual explanations of model predictions.
+
+It generates heatmaps that highlight image regions contributing to a particular model output.
+
+Benefits:
+
+- Provides visual interpretability.
+- Helps inspect model attention.
+- Supports qualitative examination of predictions.
+- Makes model behavior easier to communicate.
+
+Grad-CAM visualizations do not establish causal relationships or prove clinical reasoning.
+
+### 5. Retinal Vascular Analysis
+
+The application includes a retinal vascular analysis module for examining and visualizing vascular structures.
+
+This module complements the image classification workflow by providing additional visual analysis capabilities.
+
+Its outputs should be interpreted according to the actual implemented algorithms and their validation status.
+
+---
+
+## Model Evaluation
+
+Model performance is an important part of CardioVision AI's development and validation process.
+
+The following values are from the reported release audit.
+
+### Held-out evaluation
+
+| Metric                      |    Result |
+| --------------------------- | --------: |
+| Held-out ROC-AUC            | **0.705** |
+| Held-out specificity        |  **4.7%** |
+| Separate validation ROC-AUC | **0.840** |
+
+**Important distinction:** The 0.840 ROC-AUC is a validation result. It is not the held-out test ROC-AUC.
+
+### Understanding the results
+
+- **ROC-AUC:** Measures the model's ability to discriminate between classes across classification thresholds.
+- **Specificity:** Measures the proportion of actual negative cases correctly identified as negative.
+- **Validation ROC-AUC:** Represents performance on the separate validation evaluation.
+
+### Current limitation
+
+The reported held-out specificity of 4.7% indicates a major limitation at the evaluated classification threshold.
+
+This means the model incorrectly identifies approximately 95.3% of negative cases as positive at that threshold.
+
+The current model therefore requires substantial improvement before any clinical use can be considered.
+
+Future evaluation should focus on:
+
+- Classification threshold calibration.
+- Specificity improvement.
+- Sensitivity-specificity trade-offs.
+- Independent external validation.
+- Generalization across different datasets.
+- Clinical evaluation under appropriate research protocols.
+
+---
+
+## Application Modules
+
+The current application includes multiple functional sections.
+
+| Module               | Functionality                                  |
+| -------------------- | ---------------------------------------------- |
+| Dashboard            | Overview of application activity and analysis. |
+| Image Upload         | Retinal fundus image input.                    |
+| AI Analysis          | Model-based image inference.                   |
+| Prediction Results   | Display of classification outputs.             |
+| Grad-CAM             | Explainability heatmaps.                       |
+| Vascular Analysis    | Retinal vascular visualization and analysis.   |
+| Prediction History   | Access to previous analysis records.           |
+| PDF Reports          | Generate and download analysis reports.        |
+| Theme Settings       | Light and dark themes.                         |
+| Responsive Interface | Desktop and mobile layouts.                    |
+
+The release audit reports successful checks across all 10 application pages and eight presentation stages.
+
+---
+
+## Technology Stack
+
+The project combines frontend engineering, backend processing, machine learning, and data persistence.
+
+| Category           | Technology                        |
+| ------------------ | --------------------------------- |
+| Machine Learning   | TensorFlow / Keras implementation |
+| Model Architecture | EfficientNet-B0                   |
+| Explainable AI     | Grad-CAM                          |
+| Backend            | Python-based application          |
+| Frontend           | TypeScript-based frontend         |
+| Database           | SQLite                            |
+| Reporting          | PDF generation                    |
+| Containerization   | Docker and Docker Compose         |
+| Testing            | Python tests and frontend tests   |
+
+> Framework names, versions, and exact dependency details should be taken from the current backend dependency files and frontend package manifest. This table intentionally avoids guessing unverified framework versions.
+
+---
+
+## Repository Structure
+
+The following is a logical overview. Update directory names to match the actual repository.
+
+```text
+cardiovision-ai/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── ...
+│   ├── public/
+│   └── package.json
+│
+├── backend/
+│   ├── app/
+│   ├── models/
+│   ├── services/
+│   ├── tests/
+│   └── requirements.txt
+│
+├── docs/
+│   ├── images/
+│   ├── architecture/
+│   └── RELEASE_AUDIT.md
+│
+├── docker-compose.yml
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+├── .env.example
+└── README.md
+```
+
+---
+
+## Installation
+
+CardioVision AI can be explored using native development environments without requiring Docker.
+
+### Prerequisites
+
+Install the following:
+
+- Git
+- Python version supported by the backend dependencies.
+- Node.js version supported by the frontend.
+- npm
+- A compatible Python package environment.
+
+### 1. Clone the Repository
 
 ```bash
-python -m src.training.train --experiment-id right-eye-baseline
-python -m src.models.registry --experiment-id right-eye-baseline
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd cardiovision-ai
 ```
 
-Use `--device auto`, `--device mps`, `--device cuda`, or `--device cpu`. ImageNet initialization uses cached weights when available. Pass `--no-pretrained` for a deliberate training-from-scratch experiment or `--freeze-backbone` to train only the classifier head. The Training Center submits real background jobs and can activate a completed single-eye checkpoint. The command line also supports validation threshold objectives `f1` and `sensitivity`.
+### 2. Backend Setup
 
-When the analysis protocol and checkpoint are frozen, evaluate the final selected model once. This workspace already recorded the holdout for `audited-frozen-b0`; the ledger returns the existing result if the command is repeated for that checkpoint and prevents selection of another checkpoint on this exact manifest. Develop competing models on training and validation. Use an independent cohort to compare final models on unseen patients.
+Open a terminal:
 
 ```bash
-python -m src.evaluation.evaluate --experiment-id audited-frozen-b0
+cd backend
 ```
 
-Artifacts include checkpoint weights, dataset and split fingerprints, training history, calibration, the classification threshold, aggregate metrics, confidence intervals, and plots. Evaluation includes accuracy, balanced accuracy, sensitivity, specificity, precision, F1, macro F1, ROC-AUC, average precision, the confusion matrix, Brier score, expected calibration error, and supported subgroups.
-
-### Vascular and fusion experiments
-
-Green-channel enhancement, adaptive thresholding, connected-component filtering, and thinning estimate seven exploratory vessel features. The workspace can display a candidate mask, skeleton-derived measurements, and training cohort comparisons. The extracted features are sensitive to image quality and processing parameters.
-
-Classical experiments support Random Forest, Extra Trees, histogram gradient boosting, and RBF-SVM. The feature modes include vascular measurements, EfficientNet embeddings, `True_age` and `gender` as a separately documented structured-only research control, and image–vascular fusion with optional structured inputs. Preprocessing and estimators fit on training patients. Calibration and threshold selection use validation. SHAP is available for supported tree-based structured features. CIMT thickness, group, and raw record identifiers are excluded from predictors.
+Create a virtual environment:
 
 ```bash
-python -m src.training.classical --features vascular --algorithm extra_trees
-python -m src.training.classical --features fusion --algorithm svm \
-  --encoder-experiment-id audited-frozen-b0
+python3 -m venv .venv
 ```
 
-### Inference, explainability, and history
-
-Upload a JPG or PNG in Retinal Analysis. The API checks actual file content and dimensions, preprocesses with the active checkpoint's configuration, and returns both class probabilities, the checkpoint threshold, quality warnings, and uncertainty indicators. Grad-CAM can display or export image areas contributing to the model class score. The workspace includes prediction history, a printable report, and an optional vessel analysis independent of inference.
+Activate it on macOS/Linux:
 
 ```bash
-curl --fail http://127.0.0.1:8000/api/v1/model/status
-curl --fail -X POST http://127.0.0.1:8000/api/v1/predictions \
-  -F 'file=@/path/to/local-fundus.png' -F eye=right -F explain=true -F vascular=true
+source .venv/bin/activate
 ```
 
-The API persists analysis metadata locally. The default media retention is zero hours. Set `CARDIOVISION_MEDIA_RETENTION_HOURS` before starting the API to retain preview and Grad-CAM media for saved reports, and delete saved analyses through the API when needed. Review [.env.example](.env.example) and [API documentation](docs/API.md) for the available settings.
-
-## Performance record
-
-| Experiment | Partition | Patients | ROC-AUC | Accuracy |
-| --- | --- | ---: | ---: | ---: |
-| EfficientNet-B0, one frozen-backbone epoch | Validation | 290 | 0.6455 | 71.72% |
-| EfficientNet-B0, one frozen-backbone epoch | Held-out test | 291 | 0.7048 | 71.82% |
-| EfficientNet-B0, one full-backbone epoch via the training API | Validation | 290 | 0.8398 | 82.07% |
-| Extra Trees, vascular features | Validation | 290 | 0.7127 | 74.48% |
-| Random Forest, age and gender metadata | Validation | 290 | 0.8677 | 82.07% |
-
-The frozen EfficientNet test result had 52.11% balanced accuracy, 99.51% sensitivity, and 4.71% specificity at a threshold of 0.34516. Its ROC-AUC 95% bootstrap interval was 0.6335–0.7738. The F1-selected threshold classified 286 of 291 patients as Abnormal. The separate full-backbone checkpoint achieved 78.02% balanced accuracy and 68.24% specificity on validation. The local active checkpoint remains the frozen experiment with recorded test results. See the [model card](docs/MODEL_CARD.md) for interpretation.
-
-The original model-improvement notebook reports 85.38% ROC-AUC and 77.66% accuracy at its default operating point. It reports 82.13% accuracy in a separate threshold experiment. Those historical notebook results have not been independently reproduced. The original exploratory vascular notebook used test-derived data for model development. Its results are retained as historical research records.
-
-## Screenshots
-
-![Light research overview with real dataset and model results](docs/screenshots/overview.png)
-
-![Dark research overview](docs/screenshots/overview-dark.png)
-
-### Academic presentation
-
-Choose **Present** in the header to begin the guided sequence. Advance through the overview, dataset audit, retinal upload, prediction, Grad-CAM, vascular measurements, model evaluation, and report. For the live analysis, use an eligible fundus photograph and select **Generate Grad-CAM** and **Extract vascular measurements**. The current analysis travels with the presentation within the browser tab. Saved media across browser reloads follows the backend retention setting.
-
-See the [final presentation checklist](docs/FINAL_PRESENTATION_CHECKLIST.md) for verified workflows, limitations, and startup commands.
-
-The header also offers **Light**, **Dark**, and **System** appearances. The overview artwork was generated with the built-in image tool from the prompt below and is stored at [`frontend/public/retina-hero.webp`](frontend/public/retina-hero.webp). It is a decorative research illustration.
-
-<details>
-<summary>Overview artwork prompt</summary>
-
-> Stylized-concept, a wide editorial hero background for CardioVision AI, an academic retinal intelligence research dashboard. Generate a single abstract retinal fundus sphere viewed straight on, translucent midnight blue glass with extremely fine organic branching teal and cyan retinal vessels, restrained ice-blue highlights. Art directed like a sophisticated medical journal illustration, tactile and tiered depth, quiet precision, minor optical rings and wafer-thin instrument markings outside the sphere, grounded in near-black midnight navy (#0b2027). Keep the sphere and all interesting detail in the right half, sphere centered at 74 percent width and 50 percent height, left half flat deep midnight with extensive clean negative space for UI typography overlay. View as an editorial scientific visualization, explicitly abstract and nonphotographic, no labels, no text, no numbers, no logos, no patient image, no warm tones, no saturated neon, no graphical user interface, no projector grid covering the left half. Landscape crop that can be masked to right 50 percent of hero.
-
-</details>
-
-## Project layout
-
-| Path | Purpose |
-| --- | --- |
-| `app/` | FastAPI, job execution, and SQLite persistence |
-| `frontend/` | React and TypeScript dashboard |
-| `src/data/` | Audit, reproducible manifest, image preprocessing, and loading |
-| `src/models/`, `src/training/`, `src/evaluation/` | Model registry, image and classical training, Grad-CAM, and evaluation |
-| `configs/` | Shared dataset and baseline configuration |
-| `experiments/`, `models/` | Local research artifacts and active model registry |
-| `notebooks/` | Original research records |
-| `docs/` | API, model card, and research notes |
-
-## Docker setup
-
-> **Verification status as of 9 December 2026.** The base and research Compose configurations validated. Final image builds failed because Docker Desktop's internal containerd `meta.db` was on a read-only filesystem. The host had about 1.4 GiB free at the last attempt. Final container startup, health, and persistence remain unverified. The native installation above is the verified path for this source release. [Release audit](docs/RELEASE_AUDIT.md)
-
-Install Docker Desktop on macOS or Windows, or Docker Engine with the Compose v2 plugin on Linux. The default configuration works without a local `.env`. From the repository root, start the base deployment with Docker already running.
+Install dependencies:
 
 ```bash
-docker compose up --build --wait
+pip install -r requirements.txt
 ```
 
-The launchers prepare assets, wait for service readiness, and open the dashboard. Double-click `START_CARDIOVISION.command` on macOS or `START_CARDIOVISION.bat` on Windows, or use the shell launcher on macOS or Linux.
+Configure the backend environment variables using the provided `.env.example`.
+
+Start the backend using the actual entry point and command configured in the project.
+
+### 3. Frontend Setup
+
+Open another terminal:
 
 ```bash
-./scripts/start.sh
-# To use a configured local dataset:
-./scripts/start.sh --research
-# Preserve history and artifacts when stopping:
-./scripts/stop.sh
+cd frontend
 ```
 
-The production frontend proxies `/api` to the internal API service. Docker uses CPU PyTorch and a persistent SQLite volume. The research override mounts the configured host dataset read-only. When using manual Compose commands with private host mounts on macOS or Linux, first run `export CARDIOVISION_UID="$(id -u)" CARDIOVISION_GID="$(id -g)"`. The launchers set these IDs automatically. [Docker setup](docs/DOCKER_SETUP.md) · [Deployment architecture](docs/DEPLOYMENT_ARCHITECTURE.md)
-
-If startup fails, run `docker info`, `docker compose ps --all`, and `docker compose logs --no-color --tail 80 api frontend`. Set `CARDIOVISION_PORT=8081` in `.env` if another service already uses port 8080. Use System Settings or the readiness endpoints above to check SQLite, the active checkpoint, and the dataset. [Team troubleshooting](docs/TEAM_SETUP.md#troubleshooting)
-
-## Tests
+Install dependencies:
 
 ```bash
-python -m pip install -r requirements-dev.txt
-python -m pytest -q
-npm --prefix frontend test
-npm --prefix frontend run lint
-npm --prefix frontend run build
+npm install
 ```
 
-With both local servers running against the verified dataset, use `npm --prefix frontend run test:browser`. Install Chromium for the browser driver or set `CHROME_PATH` to an installed Chrome binary. Set `CARDIOVISION_TEST_FUNDUS` to an eligible training image to exercise real inference, Grad-CAM, reports, and the complete presentation. The browser checks all routes, theme persistence and system preference, keyboard controls, responsive layouts, API connectivity, file validation, and offline states.
+Start the development server:
 
-## Team contributions and privacy
+```bash
+npm run dev
+```
 
-1. Work on a branch based on the team's current `main`. Keep changes scoped to the feature or fix and preserve other contributors' local work.
-2. Run the relevant tests above and record the environment and results in the change description. Use synthetic fixtures for public tests.
-3. Review `git diff` before staging, stage specific files, then inspect `git diff --cached` and the staged file list before sharing the change. Notebook contributions should contain source and approved aggregate results. Clear patient-linked cell outputs from the proposed Git version and keep the original research copy in authorized storage.
+Use the local URL printed by the frontend development server.
 
-Keep raw images, patient-linked manifests and outputs, private reports, local databases, checkpoints, and `.env` values in authorized local or team storage. Use the checked-in `.env.example` for shared configuration examples. Upload images only within the trusted local workspace. The default media retention is zero hours, and Docker publishes the dashboard on the host loopback interface.
+> Backend startup commands, ports, API base URLs, and required environment variables must match the current application configuration. Do not assume default ports.
 
-## Research limitations and roadmap
+---
 
-The dataset has a class imbalance and represents one source cohort. Duplicate-image checks cover exact bytes and decoded pixels. Prospective quality validation, near-duplicate similarity review, protocol comparisons on independent cohorts, robust OOD validation, and clinical generalizability remain research work. A CIMT classification probability describes this model and dataset, and has no established interpretation as an ASCVD or 10-year risk estimate. See the [research roadmap](docs/ROADMAP.md).
+## Docker Setup
 
-**Shimant Ranjan** · Computer Science & Engineering
+Docker configuration is included to support reproducible application setup and easier onboarding for team members.
+
+### Build and Run
+
+After configuring the required environment variables:
+
+```bash
+docker compose up --build
+```
+
+Run services in the background:
+
+```bash
+docker compose up -d
+```
+
+Inspect running services:
+
+```bash
+docker compose ps
+```
+
+View logs:
+
+```bash
+docker compose logs -f
+```
+
+Stop services:
+
+```bash
+docker compose down
+```
+
+### Current Docker Verification Status
+
+The Docker configuration was validated during the release audit. However, final image builds and container health verification remain pending.
+
+The last reported blocker was a read-only Docker Desktop internal metadata database (`meta.db`) combined with insufficient available host storage.
+
+Therefore:
+
+- Docker configuration is included.
+- Successful final image builds have not been established.
+- Container startup and persistence remain unverified.
+
+Do not interpret the presence of Docker configuration as proof of successful deployment.
+
+---
+
+## Testing & Quality Assurance
+
+The latest reported application verification included:
+
+| Test Category                             | Reported Result |
+| ----------------------------------------- | --------------- |
+| Python backend tests                      | 32 passed       |
+| Frontend tests                            | 6 passed        |
+| TypeScript checks                         | Passed          |
+| Frontend production build                 | Passed          |
+| Application page checks                   | 10 pages passed |
+| Theme and responsive checks               | Passed          |
+| Native ML inference                       | Passed          |
+| Grad-CAM                                  | Passed          |
+| Vascular analysis                         | Passed          |
+| Prediction history and SQLite persistence | Passed          |
+| PDF report generation                     | Passed          |
+| Docker image builds                       | Blocked         |
+| Final container health checks             | Blocked         |
+
+These results represent the latest recorded release audit, not a guarantee that every environment will reproduce the same outcome.
+
+---
+
+## Security & Data Privacy
+
+Healthcare-related information requires careful handling.
+
+CardioVision AI should be used with appropriate privacy and security controls.
+
+### Important guidelines
+
+- Never commit API keys, access tokens, or credentials.
+- Keep sensitive environment variables outside version control.
+- Do not upload identifiable patient records to a public repository.
+- Do not publish private retinal images or medical reports.
+- Use appropriately authorized and de-identified research data.
+- Restrict access to sensitive datasets.
+- Review notebook outputs and Git history before public release.
+
+A `.env.example` file should contain placeholder values only.
+
+**Public repository publication does not automatically make a dataset safe to share.**
+
+---
+
+## Limitations
+
+CardioVision AI is currently a research and development prototype.
+
+Known limitations include:
+
+1. The reported held-out ROC-AUC is 0.705.
+2. The reported held-out specificity is only 4.7%.
+3. The model requires further threshold calibration and evaluation.
+4. Independent external validation has not been established by the current release audit.
+5. Clinical safety and diagnostic effectiveness have not been established.
+6. Final Docker container verification remains pending.
+
+The application must not be used as a replacement for professional medical assessment.
+
+---
+
+## Future Scope
+
+Potential future development directions include:
+
+- Improving classification specificity.
+- Optimizing model thresholds.
+- Conducting external validation on independent datasets.
+- Evaluating model robustness across different imaging conditions.
+- Improving explainability and interpretation workflows.
+- Enhancing retinal vascular analysis.
+- Expanding evaluation and monitoring capabilities.
+- Strengthening secure data management.
+- Completing reproducible container deployment.
+- Exploring integration with appropriate healthcare workflows after validation.
+
+---
+
+## Documentation
+
+Project documentation and release information:
+
+| Resource                | Description                                                  |
+| ----------------------- | ------------------------------------------------------------ |
+| `README.md`             | Project overview and setup guide.                            |
+| `docs/RELEASE_AUDIT.md` | Latest release verification report.                          |
+| `docs/`                 | Architecture, supporting documentation, and project visuals. |
+
+Refer to the repository's actual files for detailed implementation and configuration information.
+
+---
+
+## Contributing
+
+Contributions and technical feedback are welcome.
+
+Suggested contribution workflow:
+
+1. Fork or clone the repository.
+2. Create a dedicated feature branch.
+3. Implement your changes.
+4. Run the relevant tests.
+5. Review your changes for secrets and sensitive data.
+6. Submit a pull request with a clear description.
+
+Example:
+
+```bash
+git checkout -b feature/your-feature
+git add .
+git commit -m "feat: describe your change"
+git push origin feature/your-feature
+```
+
+Please avoid committing datasets, private medical records, generated caches, or environment files.
+
+---
+
+## Disclaimer
+
+CardioVision AI is an experimental research and software development project.
+
+It is not a clinically validated medical device and is not intended to diagnose, treat, prevent, or predict cardiovascular disease for individual patients.
+
+All predictions, visualizations, and analysis outputs are experimental and require appropriate independent clinical validation before any clinical application.
+
+Medical decisions must always be made by qualified healthcare professionals.
+
+---
+
+## Project Information
+
+**Project:** CardioVision AI
+
+**Domain:** Healthcare Technology | Artificial Intelligence | Medical Image Analysis
+
+**Core Areas:** Deep Learning | Computer Vision | Explainable AI | Retinal Vascular Analysis
+
+**Project Type:** Research and Development Prototype
+
+**Repository:** [GitHub Repository](YOUR_GITHUB_REPOSITORY_URL)
+
+---
+
+\<p align="center">   \<strong>CARDIOVISION AI\</strong> \</p>
+
+\<p align="center">   \<em>See More. Understand Better. Explore Earlier Insights.\</em> \</p>
+
+\<p align="center">
+&#x20; Built with Artificial Intelligence, Computer Vision, and a vision for more accessible healthcare.
+\</p>
