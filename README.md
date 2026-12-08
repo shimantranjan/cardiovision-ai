@@ -4,20 +4,16 @@ CardioVision AI is a local research workspace for studying whether retinal fundu
 
 The research question is whether retinal image signals predict a CIMT-derived class on an independent patient split. The workspace lets a reviewer trace each prediction to the active checkpoint, inspect Grad-CAM and exploratory vascular features, and distinguish validation metrics from held-out evaluation.
 
-## Team quickstart
+## Get the source
 
-Install Docker Desktop on macOS or Windows, or Docker Engine with the Compose v2 plugin on Linux. Clone the team repository.
+Clone the repository. Follow the native installation below for a Docker-free setup.
 
 ```bash
 git clone https://github.com/shimantranjan/cardiovision-ai.git
 cd cardiovision-ai
 ```
 
-Double-click `START_CARDIOVISION.command` on macOS or `START_CARDIOVISION.bat` on Windows. On Linux, run `./scripts/start.sh`. The launcher builds the images, checks available assets, waits for service readiness, and opens the configured dashboard. The manual command for a fresh base deployment is `docker compose up --build --wait`. For manual launches with private host mounts on macOS or Linux, set `CARDIOVISION_UID="$(id -u)"` and `CARDIOVISION_GID="$(id -g)"` in the environment before starting Compose.
-
-The default configuration runs without a `.env`. To customize it, make a local copy of `.env.example` named `.env`. Set `CARDIOVISION_PORT` to choose another host port and `CARDIOVISION_RESEARCH=1` to enable the research deployment in the launchers. Set `CARDIOVISION_DATASET_HOST` if the authorized cohort is stored outside the default location.
-
-A fresh checkout can run in Application-Only mode. Add the three approved assets to enable real inference in Quick Demo. Enable Full Research and point it at the existing read-only dataset to use audited cohorts and training. [Team setup](docs/TEAM_SETUP.md) · [Model assets](docs/ASSET_MANIFEST.md) · [Release verification](docs/RELEASE_AUDIT.md)
+A fresh checkout can run in Application-Only mode. Install the approved model bundle for Quick Demo inference. Full Research also requires access to the authorized dataset and a successful local audit. [Team setup](docs/TEAM_SETUP.md) · [Model assets](docs/ASSET_MANIFEST.md)
 
 | Service | Docker URL | Native development URL |
 | --- | --- | --- |
@@ -25,28 +21,57 @@ A fresh checkout can run in Application-Only mode. Add the three approved assets
 | Backend health | [localhost:8080/api/v1/health](http://localhost:8080/api/v1/health) | [127.0.0.1:8000/api/v1/health](http://127.0.0.1:8000/api/v1/health) |
 | Interactive API docs | [localhost:8080/docs](http://localhost:8080/docs) | [127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) |
 
-## Native development
+## Install and run without Docker
 
-For development outside Docker, use Python 3.11 or later, Node.js 22 or later, and Make. Reuse a Python environment that already has the project dependencies.
+Use Python 3.11 or later and Node.js 22 or later. From the repository root, create an environment and install the API and frontend dependencies. On Windows, use `py -3.11 -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell.
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements.txt
 npm --prefix frontend ci
 ```
 
-Run `python -m src.data` when the authorized local dataset is available. Open two terminals at the repository root with the Python environment active in the first.
+### Start the backend
+
+Run the following command from the repository root with the Python environment active.
 
 ```bash
-make api
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
+
+Check that the backend and database are ready, or try the API from your browser. [Backend health](http://127.0.0.1:8000/api/v1/health) · [Interactive API documentation](http://127.0.0.1:8000/docs)
+
+### Start the frontend
+
+Run this command in a second terminal from the repository root.
 
 ```bash
-make frontend
+npm --prefix frontend run dev -- --host 127.0.0.1
 ```
 
-Open the [dashboard](http://127.0.0.1:5173) or [API documentation](http://127.0.0.1:8000/docs). The workspace binds to localhost. The optional notebook dependencies are in `requirements-notebooks.txt`. For use without notebooks or tests, install `requirements-training.txt` for research jobs and plotting, or `requirements.txt` for the API and inference.
+Vite serves the dashboard on port 5173 and proxies API requests to the backend on port 8000. Use `requirements-training.txt` for training and plotting, `requirements-notebooks.txt` for notebooks, and `requirements-dev.txt` for backend tests. Run `python -m src.data` separately when the authorized research dataset is available. [Dashboard](http://127.0.0.1:5173)
+
+### Environment configuration
+
+Defaults work without a local `.env` file. For native startup, set any overrides in the terminal before starting the relevant process. Compose and the launchers read an optional `.env` copied from the template. [Environment template](.env.example)
+
+| Variable | Purpose |
+| --- | --- |
+| `CARDIOVISION_DATASET_ROOT` | Native path to the existing authorized dataset |
+| `CARDIOVISION_CONFIG` | Native path to a YAML configuration file |
+| `CARDIOVISION_RUNTIME_DIR` | Native path for private SQLite and retained media |
+| `CARDIOVISION_PROXY_TARGET` | Vite API target when using a nondefault backend URL |
+| `CARDIOVISION_ORIGINS` | API allowlist for browser requests, including the frontend URL if it uses a nondefault port |
+| `CARDIOVISION_MEDIA_RETENTION_HOURS` | Saved image and Grad-CAM retention in hours, with a default of zero |
+| `CARDIOVISION_PORT` | Docker dashboard and API port, with a default of 8080 |
+| `CARDIOVISION_RESEARCH` and `CARDIOVISION_DATASET_HOST` | Enable the Docker research launcher and point it to the authorized host dataset |
+
+### Model requirements
+
+The approved demo uses a right-eye EfficientNet-B0 checkpoint, its matching experiment record, and the active model pointer. Obtain all three files through authorized team storage and check their hashes before installing them at the documented paths. The bundle enables uploaded-image inference without the training dataset. [Asset manifest and checksums](docs/ASSET_MANIFEST.md)
+
+After startup, verify that the checkpoint loads. [System Settings](http://127.0.0.1:5173/settings) · [Model readiness endpoint](http://127.0.0.1:8000/api/v1/system/status?verify_model=true)
 
 ## Dataset and reproducibility
 
@@ -199,7 +224,17 @@ The header also offers **Light**, **Dark**, and **System** appearances. The over
 | `notebooks/` | Original research records |
 | `docs/` | API, model card, and research notes |
 
-### Docker
+## Docker setup
+
+> **Verification status as of 9 December 2026.** The base and research Compose configurations validated. Final image builds failed because Docker Desktop's internal containerd `meta.db` was on a read-only filesystem. The host had about 1.4 GiB free at the last attempt. Final container startup, health, and persistence remain unverified. The native installation above is the verified path for this source release. [Release audit](docs/RELEASE_AUDIT.md)
+
+Install Docker Desktop on macOS or Windows, or Docker Engine with the Compose v2 plugin on Linux. The default configuration works without a local `.env`. From the repository root, start the base deployment with Docker already running.
+
+```bash
+docker compose up --build --wait
+```
+
+The launchers prepare assets, wait for service readiness, and open the dashboard. Double-click `START_CARDIOVISION.command` on macOS or `START_CARDIOVISION.bat` on Windows, or use the shell launcher on macOS or Linux.
 
 ```bash
 ./scripts/start.sh
@@ -209,17 +244,18 @@ The header also offers **Light**, **Dark**, and **System** appearances. The over
 ./scripts/stop.sh
 ```
 
-The production frontend proxies `/api` to the internal API service. Docker uses CPU PyTorch and a persistent SQLite volume. The research override mounts the configured host dataset read-only. For native MPS or CUDA, use the relevant native PyTorch build. [Docker setup](docs/DOCKER_SETUP.md) · [Deployment architecture](docs/DEPLOYMENT_ARCHITECTURE.md)
+The production frontend proxies `/api` to the internal API service. Docker uses CPU PyTorch and a persistent SQLite volume. The research override mounts the configured host dataset read-only. When using manual Compose commands with private host mounts on macOS or Linux, first run `export CARDIOVISION_UID="$(id -u)" CARDIOVISION_GID="$(id -g)"`. The launchers set these IDs automatically. [Docker setup](docs/DOCKER_SETUP.md) · [Deployment architecture](docs/DEPLOYMENT_ARCHITECTURE.md)
 
 If startup fails, run `docker info`, `docker compose ps --all`, and `docker compose logs --no-color --tail 80 api frontend`. Set `CARDIOVISION_PORT=8081` in `.env` if another service already uses port 8080. Use System Settings or the readiness endpoints above to check SQLite, the active checkpoint, and the dataset. [Team troubleshooting](docs/TEAM_SETUP.md#troubleshooting)
 
-### Tests
+## Tests
 
 ```bash
-make test
-make build
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+npm --prefix frontend test
 npm --prefix frontend run lint
-docker compose config -q
+npm --prefix frontend run build
 ```
 
 With both local servers running against the verified dataset, use `npm --prefix frontend run test:browser`. Install Chromium for the browser driver or set `CHROME_PATH` to an installed Chrome binary. Set `CARDIOVISION_TEST_FUNDUS` to an eligible training image to exercise real inference, Grad-CAM, reports, and the complete presentation. The browser checks all routes, theme persistence and system preference, keyboard controls, responsive layouts, API connectivity, file validation, and offline states.
