@@ -31,15 +31,16 @@ The frozen model's held-out ROC-AUC remains **0.705** and specificity remains **
 
 ## Synchronization check on 8 December 2026
 
-- **Passed** — The local release source at `075f831` and its outgoing commits were checked for secrets, private assets, and oversized files. The source snapshot had 117 tracked files totaling about 1.85 MB. Its largest file was a 513,482-byte dashboard screenshot. The notebook source is present with execution outputs cleared. Original working notebooks remain local and unstaged. Earlier published Git history retains patient-linked notebook outputs.
-- **Passed** — The credential-pattern scan covered 139 unique Git history blobs and returned no matches for the checked patterns. The proposed release snapshot had no detected patient IDs or eye-image filenames, raw images, model binaries, databases, or private environment files. IDE files, editor swap files, and alternate `.env` files are now ignored.
-- **Passed** — The rerun passed 32 Python tests, 6 frontend unit tests, the production frontend build, the TypeScript check, both Compose configuration checks, Bash launcher syntax, and the npm and pinned Python advisory scans. Chrome exercised all ten routes, real inference, Grad-CAM, vascular analysis, the PDF report, and all eight presentation stages using isolated local storage.
-- **Blocked** — Docker Desktop currently reports `Paused (manual)`. The earlier research and clean-clone builds also encountered read-only Docker metadata storage. The host reported about 1.5 GiB free. The latest images, research startup, and persistence across container restarts still require a working Docker engine. No destructive Docker cleanup was used.
-- **Blocked** — The configured repository is `https://github.com/shimantranjan/cardiovision-ai.git`, branch `main`. The remote hash still matches the release base above. Publication and post-push verification remain gated on Docker.
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Source snapshot | PASS | The release contains 117 tracked files totaling about 1.86 MB. Its largest file is a 513,482-byte dashboard screenshot. Tracked notebook source has its execution outputs cleared. Original working notebook changes remain local and unstaged. Earlier published history still contains patient-linked notebook outputs. |
+| Credential and private asset scan | PASS | The checked credential patterns had no hits across Git history. The outgoing source contained no detected dataset patient IDs, eye-image filenames, raw images, checkpoint binaries, databases, or private environment files. IDE files, editor swap files, and alternate `.env` files were added to the ignore list. |
+| Native verification | PASS | 32 Python tests, 6 frontend unit tests, the production build, TypeScript, Bash syntax, and dependency advisory scans passed. Chrome exercised all ten routes, eight presentation stages, both themes, desktop and mobile layouts, real CPU inference, Grad-CAM, vascular analysis, prediction history, and PDF reports. An isolated native API check reopened SQLite and retrieved the saved record. |
+| Compose configuration and daemon | PASS | Base and research configurations validated. Docker Desktop switched from manually paused to running, and Engine 29.9.3 responded to a fresh query. |
+| Final clean-clone and full-research builds | FAIL | Both launches were rerun after Docker resumed. Each stopped when containerd attempted to write `/var/lib/desktop-containerd/daemon/io.containerd.metadata.v1.bolt/meta.db` and reported a read-only filesystem. The host reported about 1.4 GiB free. |
+| Final container startup, HTTP prediction, and restart persistence | BLOCKED | The final images could not be built. Earlier container startup and in-container inference are documented above. The earlier persistent HTTP prediction failed on the read-only Docker volume. Existing Docker volumes and databases were preserved. |
+| Windows and native Linux runtime | NOT RUN | Windows launchers received a static review. Linux launcher behavior was exercised in shell simulations. |
 
 ## GitHub status
 
-The configured `origin/main` matched the release base. The publication gate requires a successful final container build and runtime verification. See the current release commit status below.
-
-- Local release implementation commit: `30130be8d9a05cd6f8a98e87dd52afcba84e5522`. The dependency and verification follow-up is in the same local branch.
-- GitHub push: blocked pending the final Docker runtime and persistence gates.
+The existing [GitHub repository](https://github.com/shimantranjan/cardiovision-ai) still reports the release base above on `main`, as verified directly with `git ls-remote`. The implementation, dependency, and release documentation commits are local. GitHub publication is **blocked** until final Docker build, startup, HTTP inference, and persistence checks pass.
